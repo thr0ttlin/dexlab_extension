@@ -2,10 +2,12 @@
   "name": "dexlab",
   "displayName": "DEXLab",
   "description": "Build, bundle and deploy Android DEX payloads from VS Code",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "icon": "resources/icon.png",
   "publisher": "thr0ttlin",
-  "bugs": { "url": "https://github.com/thr0ttlin/dexlab_extension/issues" },
+  "bugs": {
+    "url": "https://github.com/thr0ttlin/dexlab_extension/issues"
+  },
   "homepage": "https://github.com/thr0ttlin/dexlab_extension#readme",
   "author": "thr0ttlin",
   "license": "Apache-2.0",
@@ -22,6 +24,7 @@
   "main": "./out/extension.js",
   "contributes": {
     "activationEvents": [
+      "onStartupFinished",
       "onCommand:dexlab.createTemplate",
       "onCommand:dexlab.createTemplateByTarget"
     ],
@@ -37,6 +40,10 @@
       {
         "command": "dexlab.buildAndRun",
         "title": "DEXLab: Build and Run on Device"
+      },
+      {
+        "command": "dexlab.buildAndRunAppProcess",
+        "title": "DEXLab: Build and Run on Device (app_process)"
       },
       {
         "command": "dexlab.build",
@@ -56,7 +63,7 @@
       },
       {
         "command": "dexlab.prepareTarget",
-        "title": "DEXLab: Prepare Target (APK → target.jar)"
+        "title": "DEXLab: Prepare Target (APK -> target.jar)"
       },
       {
         "command": "dexlab.deploy",
@@ -67,20 +74,20 @@
         "title": "DEXLab: Run on Device (broadcast)"
       },
       {
-        "command": "dexlab.setSecret",
-        "title": "DEXLab: Send Sign-Secret to DexRunner"
+        "command": "dexlab.deployAppProcess",
+        "title": "DEXLab: Deploy to /data/local/tmp (app_process)"
+      },
+      {
+        "command": "dexlab.runAppProcess",
+        "title": "DEXLab: Run via app_process"
+      },
+      {
+        "command": "dexlab.deployAndRunAppProcess",
+        "title": "DEXLab: Deploy and Run via app_process"
       },
       {
         "command": "dexlab.installDexRunner",
         "title": "DEXLab: Install / Update DexRunner on Device"
-      },
-      {
-        "command": "dexlab.downloadBaksmali",
-        "title": "DEXLab: Download baksmali"
-      },
-      {
-        "command": "dexlab.downloadDex2jar",
-        "title": "DEXLab: Download dex2jar"
       }
     ],
     "menus": {
@@ -95,6 +102,10 @@
         },
         {
           "command": "dexlab.buildAndRun",
+          "when": "false"
+        },
+        {
+          "command": "dexlab.buildAndRunAppProcess",
           "when": "false"
         },
         {
@@ -126,19 +137,19 @@
           "when": "false"
         },
         {
-          "command": "dexlab.setSecret",
+          "command": "dexlab.deployAppProcess",
+          "when": "false"
+        },
+        {
+          "command": "dexlab.runAppProcess",
+          "when": "false"
+        },
+        {
+          "command": "dexlab.deployAndRunAppProcess",
           "when": "false"
         },
         {
           "command": "dexlab.installDexRunner",
-          "when": "false"
-        },
-        {
-          "command": "dexlab.downloadBaksmali",
-          "when": "false"
-        },
-        {
-          "command": "dexlab.downloadDex2jar",
           "when": "false"
         }
       ],
@@ -153,6 +164,10 @@
         {
           "command": "dexlab.buildAndRun",
           "group": "1_fast@1"
+        },
+        {
+          "command": "dexlab.buildAndRunAppProcess",
+          "group": "1_fast@2"
         },
         {
           "command": "dexlab.build",
@@ -183,20 +198,20 @@
           "group": "4_device@2"
         },
         {
-          "command": "dexlab.setSecret",
+          "command": "dexlab.installDexRunner",
           "group": "4_device@3"
         },
         {
-          "command": "dexlab.installDexRunner",
-          "group": "4_device@4"
+          "command": "dexlab.deployAppProcess",
+          "group": "5_app_process@1"
         },
         {
-          "command": "dexlab.downloadBaksmali",
-          "group": "5_tools@1"
+          "command": "dexlab.runAppProcess",
+          "group": "5_app_process@2"
         },
         {
-          "command": "dexlab.downloadDex2jar",
-          "group": "5_tools@2"
+          "command": "dexlab.deployAndRunAppProcess",
+          "group": "5_app_process@3"
         }
       ]
     },
@@ -214,7 +229,7 @@
     "vscode:prepublish": "npm run compile"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.7",
     "@types/vscode": "^1.85.0",
     "typescript": "^5.8.0"
   }

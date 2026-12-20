@@ -38,7 +38,7 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: DEXLab ${{ github.ref_name }}
           draft: false
-          prerelease: ${{ contains(github.ref_name, '-') }}   # v1.0-beta → prerelease
+          prerelease: ${{ contains(github.ref_name, '-') }}   # v1.0-beta -> prerelease
           files: dexlab-${{ github.ref_name }}.vsix
           body: |
             ## DEXLab ${{ github.ref_name }}
